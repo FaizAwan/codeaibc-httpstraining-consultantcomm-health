@@ -52,7 +52,7 @@ expenses:rows([{date:TODAY,category:"Supplies",description:"Clinic supplies",amo
 certificates:rows(P.slice(0,2).map(function(n,i){return{patient:n,doctor:D[i],date:TODAY,type:"Medical leave",days:2+i,status:"Issued"};})),
 users:rows([{name:"Shireen",email:"admin@meridian.example",role:"Admin",branch:"Main",status:"Active"},{name:"Sara Malik",email:"doctor1@meridian.example",role:"Doctor",branch:"Main",status:"Active"},{name:"Reception Desk",email:"front@meridian.example",role:"Receptionist",branch:"Main",status:"Active"}]),
 branches:rows([{name:"Main",city:"Lahore",address:"Main Boulevard",phone:"042-1000000",status:"Active"},{name:"North",city:"Lahore",address:"North Avenue",phone:"042-2000000",status:"Active"}]),
-settings:rows([{clinic:"Meridian Health",currency:"PKR",phone:"042-1000000",email:"info@meridian.example",address:"Lahore",status:"Active"}]),
+settings:rows([{clinic:"Sehat Clinic",currency:"PKR",phone:"042-1000000",email:"info@sehatclinic.example",address:"Lahore",status:"Active"}]),
 notifications:rows([{date:TODAY,title:"Clinic hours",message:"OPD open 9am to 1pm",audience:"All staff",status:"Unread"},{date:TODAY,title:"Lab reminder",message:"Pending lab requests to review",audience:"Doctors",status:"Unread"}]),
 audit:rows([{date:TODAY,user:"Admin",module:"System",action:"Seed",detail:"Sample data loaded"}]),
 messages:rows([{date:TODAY,name:"Visitor",email:"visitor@example.com",message:"Please share consultation timings.",status:"New"},{date:TODAY,name:"Patient enquiry",email:"enquiry@example.com",message:"Do you offer ECG?",status:"New"}])
@@ -76,7 +76,7 @@ function nav(cur){
 function dashboard(){
  var inv=sum("invoices","amount",function(r){return r.status!=="Cancelled";}),pay=sum("payments","amount",function(r){return r.status!=="Reversed";}),exp=sum("expenses","amount",function(r){return r.status!=="Cancelled";});
  var cards=[["Patients",db.patients.length],["Doctors",db.doctors.length],["Appointments today",db.appointments.filter(function(r){return r.date===TODAY&&r.status!=="Cancelled";}).length],["Tokens today",db.tokens.filter(function(r){return r.date===TODAY;}).length],["Pending lab requests",db.labs.filter(function(r){return r.status==="Pending";}).length],["Follow-ups due",db.followups.filter(function(r){return r.status==="Due";}).length],["Total invoiced",money(inv)],["Payments received",money(pay)],["Expenses",money(exp)],["Outstanding balance",money(inv-pay)]];
- return "<h1>Hospital dashboard</h1><p>Meridian Health — all clinic modules. Totals are computed from saved data (localStorage).</p><div class='mh-cards'>"+cards.map(function(c){return "<div class='mh-card'><b>"+esc(c[1])+"</b>"+esc(c[0])+"</div>";}).join("")+"</div><h2>Modules</h2><p>"+M.map(function(m){return esc(m[1]);}).join(" · ")+"</p>";
+ return "<h1>Sehat Clinic dashboard</h1><p>Sehat Clinic — all clinic modules. Totals are computed from saved data (localStorage).</p><div class='mh-cards'>"+cards.map(function(c){return "<div class='mh-card'><b>"+esc(c[1])+"</b>"+esc(c[0])+"</div>";}).join("")+"</div><h2>Modules</h2><p>"+M.map(function(m){return esc(m[1]);}).join(" · ")+"</p>";
 }
 var curKey=null,query="";
 function listView(m){
